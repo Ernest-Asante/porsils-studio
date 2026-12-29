@@ -80,7 +80,7 @@ export default function Navbar({
             <span className="h-2.5 w-2.5 rotate-45 bg-gradient-to-tr from-[#EC4899] via-[#F472B6] to-[#FBCFE8] dark:to-white shadow-[0_0_10px_rgba(244,114,182,0.8)]" />
           </motion.span>
           <div className="leading-none">
-            <span className="block font-serif text-xs min-[390px]:text-sm sm:text-xl md:text-2xl font-semibold sm:font-medium tracking-[0.03em] min-[390px]:tracking-[0.06em] sm:tracking-[0.12em] text-zinc-900 dark:text-white whitespace-nowrap">
+            <span className="block font-serif text-[17px] min-[390px]:text-[19px] sm:text-[25px] md:text-[29px] font-semibold sm:font-medium tracking-[0.03em] min-[390px]:tracking-[0.06em] sm:tracking-[0.12em] text-zinc-900 dark:text-white whitespace-nowrap">
               PORSILS <span className="text-[#DB2777] dark:text-[#F472B6]">STUDIO</span>
             </span>
             <span className="hidden sm:block text-[9px] uppercase tracking-[0.32em] text-zinc-500 dark:text-zinc-400 mt-0.5">
