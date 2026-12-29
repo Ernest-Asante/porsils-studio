@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local overrides (keeping .env included per user request for private testing)
+.env.local
+.env.*.local
+
+# OS / Logs
+.DS_Store
+*.log

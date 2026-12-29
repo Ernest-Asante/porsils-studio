@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0a0a0c;
+  --color-charcoal: #121216;
+  --color-graphite: #1a1a20;
+  --color-slate-line: #2a2a33;
+  --color-blush: #fbcfe8;
+  --color-rose-silk: #f472b6;
+  --color-couture-pink: #ec4899;
+  --color-deep-rose: #be185d;
+  --color-pearl: #fafafa;
+  --color-silver: #a1a1aa;
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0c;
+    color: #fafafa;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.light {
+    background-color: #fcf7f9;
+    color: #18181b;
+  }
+
+  body {
+    background-color: #0a0a0c;
+    color: #fafafa;
+    overflow-x: clip;
+    min-height: 100vh;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.light body {
+    background-color: #fcf7f9;
+    color: #18181b;
+  }
+
+  ::selection {
+    background: rgba(236, 72, 153, 0.32);
+    color: #ffffff;
+  }
+
+  html.light ::selection {
+    background: rgba(236, 72, 153, 0.22);
+    color: #18181b;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f5ebf0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a33;
+  border-radius: 9999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #d4b8c6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f472b6;
+}
+
+/* Subtle film grain texture overlay */
+.atelier-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+html.light .atelier-grain {
+  background-image: radial-gradient(rgba(219, 39, 119, 0.06) 1px, transparent 0);
+}
+
+/* Luminous glass card surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(26, 26, 32, 0.72) 0%,
+    rgba(14, 14, 18, 0.85) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+html.light .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(252, 244, 248, 0.88) 100%
+  );
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow: 0 14px 40px -24px rgba(190, 24, 93, 0.16);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(244, 114, 182, 0.38);
+  box-shadow: 0 20px 50px -20px rgba(236, 72, 153, 0.22);
+}
+
+html.light .glass-panel-hover:hover {
+  border-color: rgba(219, 39, 119, 0.38);
+  box-shadow: 0 22px 48px -20px rgba(219, 39, 119, 0.24);
+}
+
+/* Couture shimmer text gradient */
+.text-rose-shimmer {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #fbcfe8 32%,
+    #f472b6 55%,
+    #ffffff 78%,
+    #f9a8d4 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 6s linear infinite;
+}
+
+html.light .text-rose-shimmer {
+  background: linear-gradient(
+    115deg,
+    #18181b 0%,
+    #be185d 32%,
+    #ec4899 55%,
+    #9d174d 78%,
+    #db2777 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmerFlow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Infinite luxury marquee */
+@keyframes marqueeTrack {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth right-to-left horizontal rail (playState controlled via React in-view) */
+.animate-rail-left {
+  display: flex;
+  width: max-content;
+  animation-name: marqueeTrack;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Subtle metallic sheen border */
+.pink-glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(244, 114, 182, 0.25),
+    0 12px 40px -10px rgba(236, 72, 153, 0.35);
+}
+
+/* Hide scrollbars on horizontal filter rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
