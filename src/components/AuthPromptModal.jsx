@@ -124,15 +124,15 @@ export default function AuthPromptModal({ onNotify }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeAuthPrompt}
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 backdrop-blur-xl p-4"
+          className="fixed inset-0 z-[110] flex items-start sm:items-center justify-center overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-xl px-4 py-8 sm:p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-[2rem] border border-zinc-900/15 dark:border-white/15 bg-[#FCF7F9] dark:bg-[#121216] p-6 sm:p-7 shadow-2xl"
+            className="relative my-auto w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[2rem] border border-zinc-900/15 dark:border-white/15 bg-[#FCF7F9] dark:bg-[#121216] p-5 sm:p-7 shadow-2xl"
           >
             <button
               type="button"
@@ -199,9 +199,9 @@ export default function AuthPromptModal({ onNotify }) {
                 <input
                   type="text"
                   inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={6}
                   required
-                  autoFocus
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="000000"
@@ -238,10 +238,11 @@ export default function AuthPromptModal({ onNotify }) {
                     <input
                       type="text"
                       required
+                      autoComplete="name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Akosua Mensah"
-                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 px-4 py-3 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 px-4 py-3 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                 )}
@@ -255,12 +256,13 @@ export default function AuthPromptModal({ onNotify }) {
                     <input
                       type="tel"
                       inputMode="numeric"
+                      autoComplete="tel"
                       required
                       maxLength={10}
                       value={phone}
                       onChange={(e) => setPhone(sanitizeLocalGhanaPhone(e.target.value))}
                       placeholder="0244128890"
-                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 pl-10 pr-4 py-3 text-sm font-mono tracking-[0.06em] text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 pl-10 pr-4 py-3 text-base sm:text-sm font-mono tracking-[0.06em] text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                   <p className="mt-1 text-[10px] text-zinc-500 dark:text-zinc-400">

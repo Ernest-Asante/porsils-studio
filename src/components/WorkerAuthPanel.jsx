@@ -417,7 +417,6 @@ export default function WorkerAuthPanel({
                   value={loginPin}
                   onChange={setLoginPin}
                   label="4-Digit PIN"
-                  autoFocus
                 />
 
                 {loginError && (
@@ -480,6 +479,7 @@ export default function WorkerAuthPanel({
                   <input
                     type="text"
                     inputMode="numeric"
+                    autoComplete="one-time-code"
                     maxLength={6}
                     required
                     value={loginOtpCode}
@@ -542,11 +542,13 @@ export default function WorkerAuthPanel({
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#DB2777] dark:text-[#F472B6]" />
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       required
                       value={loginPhone}
                       onChange={(e) => setLoginPhone(e.target.value)}
                       placeholder="024 412 8890"
-                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 pl-10 pr-4 py-3 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/15 dark:border-white/15 bg-white dark:bg-black/45 pl-10 pr-4 py-3 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                 </div>
@@ -641,7 +643,7 @@ export default function WorkerAuthPanel({
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder="Ama"
-                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                   <div>
@@ -654,7 +656,7 @@ export default function WorkerAuthPanel({
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder="Mensah"
-                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                   <div>
@@ -663,11 +665,13 @@ export default function WorkerAuthPanel({
                     </label>
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       required
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
                       placeholder="024 000 0000"
-                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                   <div>
@@ -679,7 +683,7 @@ export default function WorkerAuthPanel({
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       placeholder="Co-Owner"
-                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
+                      className="w-full rounded-xl border border-zinc-900/12 dark:border-white/12 bg-white dark:bg-black/45 px-3.5 py-2.5 text-base sm:text-sm text-zinc-950 dark:text-white outline-none focus:border-[#EC4899]"
                     />
                   </div>
                 </div>
@@ -740,6 +744,7 @@ export default function WorkerAuthPanel({
                   <input
                     type="text"
                     inputMode="numeric"
+                    autoComplete="one-time-code"
                     maxLength={6}
                     required
                     value={regOtpCode}
